@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🚀 Live Interactive Web Demo
+    url: https://github.com/jithu-s-jayan/Forge-AI-Verification-Platform#live-demo
+    about: Experience the 5-stage verification loop directly in your browser.
+  - name: 💬 Security & Vulnerability Disclosures
+    url: https://github.com/jithu-s-jayan/Forge-AI-Verification-Platform/blob/main/SECURITY.md
+    about: Read our security policy for reporting critical vulnerabilities.
