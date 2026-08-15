@@ -1,0 +1,28 @@
+{
+  "name": "forge-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FORGE - AI Software Engineering Quality & Verification Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --prefix apps/web",
+    "build:web": "npm run build --prefix apps/web",
+    "test:web": "npm run test --prefix apps/web",
+    "dev:api": "uvicorn apps.api.main:app --reload --port 8000",
+    "test:api": "pytest tests/backend",
+    "lint": "npm run lint --prefix apps/web"
+  },
+  "keywords": [
+    "verification",
+    "ai-testing",
+    "code-quality",
+    "security-analysis",
+    "forge",
+    "ast"
+  ],
+  "author": "FORGE Open Source Community",
+  "license": "Apache-2.0"
+}

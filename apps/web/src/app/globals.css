@@ -1,0 +1,121 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  --background-main: #0D1112;
+  --background-surface: #121718;
+  --background-elevated: #171D1D;
+  --surface-container-high: #282a29;
+  --surface-container-highest: #333534;
+  --hairline-border: #293130;
+  --oxidized-mint: #b5e3cd;
+  --oxidized-mint-dim: #9ac7b2;
+  --obsidian-ink: #002116;
+  --copper-signal: #fdb786;
+  --warm-ivory: #e2e3e0;
+  --warm-ivory-dim: #c0c8c3;
+  --soft-vermilion: #ffb4ab;
+  --error-container: #93000a;
+}
+
+body {
+  background-color: var(--background-main);
+  color: var(--warm-ivory);
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Monospace fonts */
+.font-mono, code, pre, .font-mono-sm, .font-mono-md {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Hairline Borders */
+.border-hairline {
+  border: 1px solid var(--hairline-border);
+}
+
+.border-hairline-b {
+  border-bottom: 1px solid var(--hairline-border);
+}
+
+.border-hairline-r {
+  border-right: 1px solid var(--hairline-border);
+}
+
+.border-hairline-t {
+  border-top: 1px solid var(--hairline-border);
+}
+
+.border-hairline-l {
+  border-left: 1px solid var(--hairline-border);
+}
+
+/* Surface Depth */
+.bg-surface-base {
+  background-color: var(--background-surface);
+}
+
+.bg-surface-elevated {
+  background-color: var(--background-elevated);
+}
+
+.bg-surface-main {
+  background-color: var(--background-main);
+}
+
+/* Custom Precision Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #414944;
+}
+
+/* Syntax Highlighting Styles */
+.token.keyword { color: #c678dd; }
+.token.function { color: #61afef; }
+.token.string { color: #98c379; }
+.token.comment { color: #5c6370; font-style: italic; }
+.token.operator { color: #56b6c2; }
+.token.punctuation { color: #abb2bf; }
+.token.class-name { color: #e5c07b; }
+.token.number { color: #d19a66; }
+
+/* Typewriter animation */
+@keyframes blink-caret {
+  from, to { border-color: transparent; }
+  50% { border-color: #b5e3cd; }
+}
+
+.typing-cursor {
+  border-right: 2px solid #b5e3cd;
+  animation: blink-caret 0.8s step-end infinite;
+}
+
+/* React Flow Dark Styling */
+.react-flow__renderer {
+  background-color: #0D1112 !important;
+}
+
+.react-flow__node {
+  border-radius: 6px;
+  font-family: 'Geist', sans-serif;
+}
+
+.react-flow__handle {
+  background: #b5e3cd !important;
+  border: 1px solid #121718 !important;
+}
