@@ -16,12 +16,15 @@ import {
   CheckCircle,
   FileCode,
   Github,
-  Play
+  Play,
+  Plus
 } from 'lucide-react';
 import ShaderCanvas from '../components/ui/ShaderCanvas';
+import AnalyzeRepositoryModal from '../components/repositories/AnalyzeRepositoryModal';
 
 export default function LandingPage() {
   const [activeLoopIndex, setActiveLoopIndex] = useState(2); // 2 = DETECT
+  const [isAnalyzeOpen, setIsAnalyzeOpen] = useState(false);
 
   const loopSteps = [
     { name: '1. CODE', icon: Code2, title: 'Untrusted Code Changes', desc: 'Code commits, PRs, and AI-generated patches ingested from repository branches.' },
@@ -35,6 +38,12 @@ export default function LandingPage() {
 
   return (
     <div className="relative flex flex-col min-h-screen bg-[#0D1112] text-[#e2e3e0]">
+      {/* Global Ingestion Modal */}
+      <AnalyzeRepositoryModal
+        isOpen={isAnalyzeOpen}
+        onClose={() => setIsAnalyzeOpen(false)}
+      />
+
       {/* Top Navbar */}
       <nav className="fixed top-0 left-0 right-0 h-16 bg-[#111412]/90 border-b border-[#293130] flex items-center justify-between px-6 z-50 backdrop-blur-md">
         <div className="flex items-center gap-3">
@@ -63,11 +72,18 @@ export default function LandingPage() {
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={() => setIsAnalyzeOpen(true)}
+            className="text-xs font-mono text-[#b5e3cd] hover:text-white border border-[#b5e3cd]/40 hover:border-[#b5e3cd] px-3 py-1.5 rounded transition-colors flex items-center gap-1.5"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Analyze Repo</span>
+          </button>
           <Link
             href="/demo"
-            className="text-xs font-mono text-[#e2e3e0] hover:text-[#b5e3cd] border border-[#293130] hover:border-[#b5e3cd]/50 px-3 py-1.5 rounded transition-colors"
+            className="text-xs font-mono text-[#e2e3e0] hover:text-[#b5e3cd] border border-[#293130] hover:border-[#b5e3cd]/50 px-3 py-1.5 rounded transition-colors hidden sm:inline-block"
           >
-            Try Live Demo
+            Try Demo
           </Link>
           <Link
             href="/dashboard"
@@ -105,13 +121,13 @@ export default function LandingPage() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            <Link
-              href="/verification"
+            <button
+              onClick={() => setIsAnalyzeOpen(true)}
               className="bg-[#b5e3cd] text-[#002116] hover:bg-[#bfedd7] text-xs font-mono font-bold px-6 py-3 rounded flex items-center justify-center gap-2 transition-all shadow-[0_4px_0_#244e3e] active:translate-y-1 active:shadow-none"
             >
               <span>ANALYZE A REPOSITORY</span>
               <ArrowRight className="w-4 h-4" />
-            </Link>
+            </button>
             <Link
               href="/demo"
               className="bg-[#171D1D] hover:bg-[#1e201f] text-[#e2e3e0] border border-[#293130] hover:border-[#b5e3cd]/60 text-xs font-mono font-bold px-6 py-3 rounded flex items-center justify-center gap-2 transition-all"

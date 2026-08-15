@@ -2,14 +2,15 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Search, Bell, Settings, Play, ShieldAlert } from 'lucide-react';
+import { Search, Bell, Settings, Play, ShieldAlert, FolderGit2, Plus } from 'lucide-react';
 
 interface TopBarProps {
   onOpenCommandPalette?: () => void;
+  onOpenAnalyzeModal?: () => void;
   onExecuteRun?: () => void;
 }
 
-export default function TopBar({ onOpenCommandPalette, onExecuteRun }: TopBarProps) {
+export default function TopBar({ onOpenCommandPalette, onOpenAnalyzeModal, onExecuteRun }: TopBarProps) {
   return (
     <header className="bg-[#111412] border-b border-[#293130] flex justify-between items-center w-full px-6 h-16 z-50 fixed top-0 left-0 right-0">
       {/* Brand & Search trigger */}
@@ -45,6 +46,17 @@ export default function TopBar({ onOpenCommandPalette, onExecuteRun }: TopBarPro
           <span>VERIFICATION ENGINE: ACTIVE</span>
         </div>
 
+        {/* Ingest / Analyze Repo button */}
+        <button
+          onClick={onOpenAnalyzeModal}
+          className="bg-[#171D1D] hover:bg-[#1e201f] text-[#b5e3cd] border border-[#b5e3cd]/40 hover:border-[#b5e3cd] transition-all font-mono text-xs font-semibold px-3 py-2 rounded flex items-center gap-1.5"
+          title="Paste and analyze your GitHub repository link"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          <span>Analyze Repository</span>
+        </button>
+
+        {/* Execute Run button */}
         <Link
           href="/verification"
           className="bg-[#b5e3cd] text-[#002116] hover:bg-[#bfedd7] transition-all font-semibold text-xs tracking-wider uppercase px-4 py-2 rounded flex items-center gap-1.5 shadow-[0_2px_0_#244e3e] active:translate-y-0.5 active:shadow-none"
@@ -57,14 +69,14 @@ export default function TopBar({ onOpenCommandPalette, onExecuteRun }: TopBarPro
           <button
             onClick={onOpenCommandPalette}
             className="p-2 hover:text-[#b5e3cd] transition-colors rounded hover:bg-[#1e201f]"
-            title="Notifications"
+            title="Search Commands"
           >
             <Bell className="w-4 h-4" />
           </button>
           <Link
             href="/reports"
             className="p-2 hover:text-[#b5e3cd] transition-colors rounded hover:bg-[#1e201f]"
-            title="Reports & Settings"
+            title="Reports & Audits"
           >
             <Settings className="w-4 h-4" />
           </Link>

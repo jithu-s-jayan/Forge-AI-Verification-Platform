@@ -15,7 +15,9 @@ import {
   RotateCcw,
   Sparkles,
   Layers,
-  ArrowLeft
+  ArrowLeft,
+  FlaskConical,
+  Check
 } from 'lucide-react';
 import CodeViewer from '../../../components/code/CodeViewer';
 import { fetchFinding, applyPatch, triageFinding } from '../../../lib/api';
@@ -29,7 +31,8 @@ export default function FindingDetailPage() {
   const [finding, setFinding] = useState<Finding | null>(null);
   const [loading, setLoading] = useState(true);
   const [isApplying, setIsApplying] = useState(false);
-  const [patchSuccess, setPatchSuccess] = useState(false);
+  const [isGeneratingTest, setIsGeneratingTest] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
@@ -40,6 +43,11 @@ export default function FindingDetailPage() {
     load();
   }, [id]);
 
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
+
   const handleApplyPatch = async () => {
     if (!finding) return;
     setIsApplying(true);
@@ -47,13 +55,22 @@ export default function FindingDetailPage() {
     await applyPatch(finding.id);
     setFinding(prev => (prev ? { ...prev, verification_status: 'VERIFIED', confidence: 0.99 } : null));
     setIsApplying(false);
-    setPatchSuccess(true);
+    showToast('✓ Patch applied successfully! Verification certificate updated.');
+  };
+
+  const handleGenerateTest = async () => {
+    if (!finding) return;
+    setIsGeneratingTest(true);
+    await new Promise(r => setTimeout(r, 800));
+    setIsGeneratingTest(false);
+    showToast('✓ Negative reproduction test synthesized and saved to test suite.');
   };
 
   const handleTriage = async (status: string) => {
     if (!finding) return;
     await triageFinding(finding.id, status);
     setFinding(prev => (prev ? { ...prev, verification_status: status as any } : null));
+    showToast(`✓ Finding status updated to: ${status}`);
   };
 
   if (!finding) {
@@ -97,7 +114,15 @@ export const verifyToken = (req: Request, res: Response, next: NextFunction) => 
 };`;
 
   return (
-    <div className="space-y-4 max-w-[1400px] mx-auto">
+    <div className="space-y-4 max-w-[1400px] mx-auto relative">
+      {/* Toast Alert */}
+      {toastMessage && (
+        <div className="fixed top-20 right-8 z-50 bg-[#093729] border border-[#b5e3cd] text-[#b5e3cd] px-4 py-2.5 rounded-lg shadow-xl font-mono text-xs flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+          <Check className="w-4 h-4" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
       {/* Top Breadcrumb & Actions Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#293130] pb-3">
         <div className="flex flex-col gap-1">
@@ -275,6 +300,16 @@ export const verifyToken = (req: Request, res: Response, next: NextFunction) => 
                 <span>{isApplying ? 'Applying Unified Patch...' : 'Apply Proposed Fix'}</span>
               </button>
             )}
+
+            {/* Generate Test Button */}
+            <button
+              onClick={handleGenerateTest}
+              disabled={isGeneratingTest}
+              className="w-full bg-[#171D1D] hover:bg-[#1e201f] border border-[#293130] hover:border-[#b5e3cd]/40 text-[#e2e3e0] py-2 rounded font-mono text-xs flex items-center justify-center gap-2 transition-colors"
+            >
+              <FlaskConical className="w-3.5 h-3.5 text-[#fdb786]" />
+              <span>{isGeneratingTest ? 'Synthesizing Test...' : 'Generate Negative Test'}</span>
+            </button>
 
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
               <Link

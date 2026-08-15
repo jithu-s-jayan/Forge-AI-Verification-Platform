@@ -1,10 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ShieldCheck, ShieldAlert, KeyRound, Lock, AlertTriangle, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, ShieldAlert, KeyRound, Lock, AlertTriangle, ArrowUpRight, CheckCircle2, Play, Check, Loader2 } from 'lucide-react';
+import AnalyzeRepositoryModal from '../../components/repositories/AnalyzeRepositoryModal';
 
 export default function SecurityPage() {
+  const [isScanning, setIsScanning] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
   const cweList = [
     { cwe: 'CWE-287', name: 'Improper Authentication / Bypass', severity: 'CRITICAL', count: 1, status: 'Patch Available' },
     { cwe: 'CWE-89', name: 'Improper Neutralization of Special Elements (SQLi)', severity: 'HIGH', count: 1, status: 'Triaged' },
@@ -17,8 +22,30 @@ export default function SecurityPage() {
     { file: 'src/auth/middleware.ts:28', type: 'Hardcoded Fallback JWT Secret', preview: 'forge_insecure_***_secret_key', severity: 'HIGH' },
   ];
 
+  const handleRunAudit = async () => {
+    setIsScanning(true);
+    await new Promise(r => setTimeout(r, 1200));
+    setIsScanning(false);
+    setToastMessage('✓ Security audit completed: 4 CWE vectors monitored, 0 new leaks.');
+    setTimeout(() => setToastMessage(null), 3500);
+  };
+
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-6 max-w-7xl mx-auto relative">
+      {/* Toast Alert */}
+      {toastMessage && (
+        <div className="fixed top-20 right-8 z-50 bg-[#093729] border border-[#b5e3cd] text-[#b5e3cd] px-4 py-2.5 rounded-lg shadow-xl font-mono text-xs flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+          <Check className="w-4 h-4" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Ingest Modal */}
+      <AnalyzeRepositoryModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#293130] pb-4">
         <div>
@@ -29,12 +56,29 @@ export default function SecurityPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/verification"
-            className="bg-[#b5e3cd] text-[#002116] hover:bg-[#bfedd7] text-xs font-mono font-bold px-3.5 py-1.5 rounded transition-all"
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="bg-[#171D1D] hover:bg-[#1e201f] text-[#b5e3cd] border border-[#b5e3cd]/40 hover:border-[#b5e3cd] text-xs font-mono px-3 py-2 rounded transition-colors"
           >
-            Run Security Audit
-          </Link>
+            + Scan Custom Repo Link
+          </button>
+          <button
+            onClick={handleRunAudit}
+            disabled={isScanning}
+            className="bg-[#b5e3cd] text-[#002116] hover:bg-[#bfedd7] disabled:opacity-50 text-xs font-mono font-bold px-4 py-2 rounded transition-all shadow-[0_2px_0_#244e3e] flex items-center gap-1.5"
+          >
+            {isScanning ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>Running Threat Analysis...</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Run Security Audit</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 

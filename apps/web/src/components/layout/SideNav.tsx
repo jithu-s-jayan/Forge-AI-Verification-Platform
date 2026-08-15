@@ -55,20 +55,20 @@ export default function SideNav({ onNewAnalysis }: SideNavProps) {
 
       {/* New Analysis Action Button */}
       <div className="px-4 mb-4">
-        <Link
-          href="/verification"
-          className="w-full bg-[#171D1D] hover:bg-[#1e201f] border border-[#293130] hover:border-[#b5e3cd]/60 text-[#e2e3e0] hover:text-[#b5e3cd] transition-all px-3 py-2 rounded text-xs font-mono flex items-center justify-center gap-2 group"
+        <button
+          onClick={onNewAnalysis}
+          className="w-full bg-[#171D1D] hover:bg-[#1e201f] border border-[#293130] hover:border-[#b5e3cd]/60 text-[#e2e3e0] hover:text-[#b5e3cd] transition-all px-3 py-2.5 rounded text-xs font-mono flex items-center justify-center gap-2 group shadow-sm"
         >
-          <Plus className="w-4 h-4 text-[#8b938d] group-hover:text-[#b5e3cd] transition-colors" />
-          <span>New Verification</span>
-        </Link>
+          <Plus className="w-4 h-4 text-[#b5e3cd] group-hover:rotate-90 transition-transform" />
+          <span>+ Analyze Repository</span>
+        </button>
       </div>
 
       {/* Navigation list */}
       <div className="flex-1 overflow-y-auto px-3 space-y-1">
         {navItems.map(item => {
           const Icon = item.icon;
-          const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
+          const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href + '/'));
 
           return (
             <Link

@@ -2,14 +2,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, ShieldAlert, FolderGit2, RefreshCw, Layers, Package, FileText, Sparkles, X } from 'lucide-react';
+import { Search, ShieldAlert, FolderGit2, RefreshCw, Layers, Package, FileText, Sparkles, X, Plus } from 'lucide-react';
 
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenAnalyzeModal?: () => void;
 }
 
-export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
+export default function CommandPalette({ isOpen, onClose, onOpenAnalyzeModal }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const router = useRouter();
 
@@ -18,9 +19,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
-        else {
-          // Open
-        }
       }
       if (e.key === 'Escape' && isOpen) {
         onClose();
@@ -34,10 +32,11 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
   if (!isOpen) return null;
 
   const actions = [
+    { label: 'Analyze Repository (Paste GitHub URL or Snippet)', action: 'analyze', icon: Plus, category: 'Actions' },
     { label: 'View All Findings (#402 Auth Bypass, SQLi, Secrets)', href: '/findings', icon: ShieldAlert, category: 'Findings' },
     { label: 'Execute Verification Loop (DETECT -> REPRODUCE -> FIX -> TEST -> VERIFY)', href: '/verification', icon: RefreshCw, category: 'Actions' },
     { label: 'System Overview Dashboard', href: '/dashboard', icon: Layers, category: 'Navigation' },
-    { label: 'Repositories & File Explorer', href: '/repositories', icon: FolderGit2, category: 'Navigation' },
+    { label: 'Connected Repositories & File Explorer', href: '/repositories', icon: FolderGit2, category: 'Navigation' },
     { label: 'Security Posture & CWE Distribution', href: '/security', icon: ShieldAlert, category: 'Navigation' },
     { label: 'Architecture Topology Graph', href: '/architecture', icon: Layers, category: 'Navigation' },
     { label: 'Dependency Intelligence & Blast Radius', href: '/dependencies', icon: Package, category: 'Navigation' },
@@ -50,9 +49,13 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     a.category.toLowerCase().includes(query.toLowerCase())
   );
 
-  const handleSelect = (href: string) => {
+  const handleSelect = (item: any) => {
     onClose();
-    router.push(href);
+    if (item.action === 'analyze' && onOpenAnalyzeModal) {
+      onOpenAnalyzeModal();
+    } else if (item.href) {
+      router.push(item.href);
+    }
   };
 
   return (
@@ -67,7 +70,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
           <input
             autoFocus
             type="text"
-            placeholder="Type a command, finding ID, or file name..."
+            placeholder="Type a command, finding ID, repository URL, or file name..."
             value={query}
             onChange={e => setQuery(e.target.value)}
             className="w-full bg-transparent border-none outline-none text-sm text-[#e2e3e0] placeholder-[#8b938d] font-mono"
@@ -89,7 +92,7 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
               return (
                 <div
                   key={idx}
-                  onClick={() => handleSelect(item.href)}
+                  onClick={() => handleSelect(item)}
                   className="flex items-center justify-between p-3 rounded hover:bg-[#1e201f] hover:border-l-2 hover:border-[#b5e3cd] cursor-pointer transition-all group"
                 >
                   <div className="flex items-center gap-3">
