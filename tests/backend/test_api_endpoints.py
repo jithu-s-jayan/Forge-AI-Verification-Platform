@@ -69,3 +69,26 @@ async def test_architecture_endpoint():
     data = response.json()
     assert "nodes" in data
     assert "edges" in data
+
+
+@pytest.mark.asyncio
+async def test_analyze_repository_url_endpoint():
+    await ensure_db_ready()
+    transport = ASGITransport(app=app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        payload = {
+            "url": "https://github.com/test-org/custom-payment-service",
+            "name": "custom-payment-service",
+            "branch": "main",
+            "files": {
+                "src/auth/guard.ts": "if (req.path.startsWith('/api/internal/')) { req.user = { role: 'admin' }; next(); }",
+                "src/db/repo.ts": "const q = `SELECT * FROM accounts WHERE id = '${id}'`;"
+            }
+        }
+        response = await ac.post("/api/repositories/analyze-url", json=payload)
+    assert response.status_code == 200
+    data = response.json()
+    assert "repository" in data
+    assert data["repository"]["name"] == "custom-payment-service"
+    assert len(data["findings"]) >= 2
+    assert "stats" in data

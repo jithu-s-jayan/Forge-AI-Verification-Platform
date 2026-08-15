@@ -106,3 +106,26 @@ class SystemOverviewResponse(BaseModel):
     total_findings_low: int = 2
     verification_success_rate: float = 98.4
     last_sync_utc: str = "14:02:44 UTC"
+
+
+class AnalyzeUrlRequest(BaseModel):
+    url: str
+    branch: Optional[str] = "main"
+    name: Optional[str] = None
+    auth_token: Optional[str] = None
+    files: Optional[Dict[str, str]] = None
+
+
+class UploadFilesRequest(BaseModel):
+    name: str
+    files: Dict[str, str]
+    language: Optional[str] = "TypeScript"
+    framework: Optional[str] = "Node.js"
+    default_branch: Optional[str] = "main"
+
+
+class AnalyzeRepositoryResult(BaseModel):
+    repository: RepositoryResponse
+    findings: List[FindingResponse]
+    verification_run: Optional[VerificationRunResponse] = None
+    stats: Dict[str, Any] = Field(default_factory=dict)
