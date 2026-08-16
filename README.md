@@ -187,7 +187,7 @@ cd "Forge AI Verification Platform"
 ```bash
 docker-compose up --build
 ```
-> Access the Next.js Web UI at **http://localhost:3000** and the FastAPI OpenAPI documentation at **http://localhost:8000/docs**.
+> Access the Next.js Web UI at **https://forge-ai-verification-platform-web-sigma.vercel.app/** and the FastAPI OpenAPI documentation at **https://forge-ai-verification-platform-web-sigma.vercel.app/docs**.
 
 ### 3. Or Run Locally
 
