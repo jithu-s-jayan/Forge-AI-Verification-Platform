@@ -76,7 +76,7 @@ FORGE features a **Zero-Auth Interactive Demo Mode** allowing anyone to explore 
   cd "Forge AI Verification Platform"
   npm install --prefix apps/web && npm run dev --prefix apps/web
   ```
-  Open **[http://localhost:3000](http://localhost:3000)** to launch the landing page and interactive demo!
+  Open **https://forge-ai-verification-platform-web-sigma.vercel.app/** to launch the landing page and interactive demo!
 
 ---
 
@@ -256,11 +256,6 @@ Please review [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) 
 
 ---
 
-## 📜 License
-
-Distributed under the **Apache 2.0 License**. See [LICENSE](LICENSE) for more information.
-
----
 
 <div align="center">
 
